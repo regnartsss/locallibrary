@@ -15,17 +15,18 @@ html, body {
     position: absolute;
     top: 0;
     left: 0;
-    transform-origin: 0 0;
     width: max-content;
-    max-width: none;
+    height: max-content;
     padding: 2px;
     font-size: x-small;
     line-height: 1.2;
+    transform-origin: 0 0;
 }
 
 #dashboard table {
     border-collapse: collapse;
-    width: auto;
+    width: max-content;
+    table-layout: auto;
     margin: 0;
 }
 

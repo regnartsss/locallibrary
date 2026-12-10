@@ -10,7 +10,6 @@
 </head>
 <body>
 <div id="dashboard">
-    <!-- <p>Последнее обновление {{ time }}</p> -->
     <table>
         <tr>
             {% for entry in kod %}
@@ -28,7 +27,6 @@
         </tr>
     </table>
 
-    <!-- регистраторы: диск + имя -->
     <table>
         <tr>
             {% for entry in reg %}
@@ -47,17 +45,35 @@
 <script>
 (function () {
     var board = document.getElementById('dashboard');
-    var pad = 4;
+
+    function contentSize() {
+        var tables = board.getElementsByTagName('table');
+        var cw = 0;
+        var ch = 0;
+        for (var i = 0; i < tables.length; i++) {
+            cw = Math.max(cw, tables[i].scrollWidth, tables[i].offsetWidth);
+            ch += Math.max(tables[i].scrollHeight, tables[i].offsetHeight);
+        }
+        return { w: cw || board.scrollWidth, h: ch || board.scrollHeight };
+    }
 
     function fit() {
-        board.style.transform = 'scale(1)';
-        var cw = board.offsetWidth;
-        var ch = board.offsetHeight;
-        var vw = document.documentElement.clientWidth - pad;
-        var vh = document.documentElement.clientHeight - pad;
-        if (!cw || !ch) return;
-        var scale = Math.min(vw / cw, vh / ch);
-        board.style.transform = 'scale(' + scale + ')';
+        // сброс — как при 100% в браузере
+        board.style.zoom = 1;
+        board.style.transform = 'none';
+
+        var size = contentSize();
+        var vw = window.innerWidth;
+        var vh = window.innerHeight;
+        if (!size.w || !size.h) return;
+
+        // небольшой запас, чтобы не упираться в край (как ваши рабочие 90%)
+        var scale = Math.min(vw / size.w, vh / size.h) * 0.98;
+        if (scale > 1) scale = 1;
+        if (scale < 0.2) scale = 0.2;
+
+        // zoom ведёт себя как масштаб браузера (в отличие от transform)
+        board.style.zoom = String(scale);
     }
 
     window.addEventListener('resize', fit);
@@ -65,9 +81,9 @@
     if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(fit);
     }
-    // повтор после отрисовки эмодзи/шрифтов
-    setTimeout(fit, 50);
-    setTimeout(fit, 300);
+    setTimeout(fit, 0);
+    setTimeout(fit, 100);
+    setTimeout(fit, 500);
 })();
 </script>
 </body>
