@@ -9,13 +9,12 @@
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
 </head>
 <body>
-<small>
+<div id="dashboard">
     <!-- <p>Последнее обновление {{ time }} <i>🟢 - Провайдер работает, 🔴 - Провайдер не работает, ⚪ - Провайдер не настроен или его нет, "⚫" - SDWAN</i></p> -->
-    <font size="2">
     <table>
         <tr>
             {% for entry in kod %}
-            <td valign="top">
+            <td>
                 {% for v in entry.1 %}
                 ||
                 {{ v.0 }}
@@ -28,14 +27,12 @@
             {% endfor %}
         </tr>
     </table>
-    </font>
 
     <!-- <p><i>Регистраторы</i> | 🟥 - Не доступен | Состояние дисков / Состояние камер / Скрипт</p> -->
-    <font size="2">
     <table>
         <tr>
             {% for entry in reg %}
-            <td valign="top">
+            <td>
                 {% for v in entry.1 %}
                 ||
                 {{ v.2 }}
@@ -46,7 +43,30 @@
             {% endfor %}
         </tr>
     </table>
-    </font>
-</small>
+</div>
+<script>
+(function () {
+    var board = document.getElementById('dashboard');
+    var pad = 8;
+
+    function fit() {
+        board.style.transform = 'scale(1)';
+        var cw = board.scrollWidth;
+        var ch = board.scrollHeight;
+        var vw = window.innerWidth - pad;
+        var vh = window.innerHeight - pad;
+        if (!cw || !ch) return;
+        var scale = Math.min(vw / cw, vh / ch);
+        board.style.transform = 'scale(' + scale + ')';
+    }
+
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(fit);
+    }
+    fit();
+})();
+</script>
 </body>
 </html>

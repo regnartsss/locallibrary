@@ -1,3 +1,37 @@
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #fff;
+}
+
+#dashboard {
+    display: inline-block;
+    transform-origin: top left;
+    white-space: nowrap;
+    padding: 4px;
+    font-size: 12px;
+    line-height: 1.25;
+}
+
+#dashboard table {
+    border-collapse: collapse;
+    display: inline-table;
+    vertical-align: top;
+}
+
+#dashboard td {
+    vertical-align: top;
+    padding: 0 2px;
+    white-space: nowrap;
+}
+
 .sidebar-nav {
     margin-top: 20px;
     padding: 0;
