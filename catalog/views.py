@@ -64,13 +64,14 @@ def index(request):
 
     kod = sorted(by_region.items(), key=lambda k: k)
 
+    # Как раньше: высота столбца от числа устройств, не регистраторов
+    num = len(rows) // 6
     columns = {}
     col_idx = 0
     row_in_col = 0
     req = """SELECT db_devices.kod, name, down, disk, ip, cam, cam_down, script, db_devices.loopback0, db_registrator.close FROM db_devices
     LEFT JOIN db_registrator ON db_devices.kod = db_registrator.kod WHERE db_registrator.ip is not null ORDER BY name, db_registrator.hostname"""
     rows = bd_fetchall(req)
-    per_column = len(rows) // 6
 
     for row in rows:
         close = row[9]
@@ -99,12 +100,13 @@ def index(request):
         else:
             name = ""
 
+        # [name, reg, disk, ip, cam, script] — в шаблоне показываем disk + name
         temp = [name, reg_st, disk_st, row[4], cam_st, script_st]
         if col_idx not in columns:
             columns[col_idx] = []
         columns[col_idx].append(temp)
 
-        if row_in_col == per_column:
+        if row_in_col == num:
             row_in_col = 0
             col_idx += 1
         else:

@@ -11,6 +11,7 @@
 <body>
 <small>
     <!-- <p>Последнее обновление {{ time }} <i>🟢 - Провайдер работает, 🔴 - Провайдер не работает, ⚪ - Провайдер не настроен или его нет, "⚫" - SDWAN</i></p> -->
+    <font size="2">
     <table>
         <tr>
             {% for entry in kod %}
@@ -27,25 +28,25 @@
             {% endfor %}
         </tr>
     </table>
+    </font>
 
     <!-- <p><i>Регистраторы</i> | 🟥 - Не доступен | Состояние дисков / Состояние камер / Скрипт</p> -->
+    <font size="2">
     <table>
         <tr>
             {% for entry in reg %}
             <td valign="top">
                 {% for v in entry.1 %}
                 ||
-                {{ v.1 }}
-                {{ v.0 }}
                 {{ v.2 }}
-                {{ v.4 }}
-                {{ v.5 }}
+                {{ v.0 }}
                 <br>
                 {% endfor %}
             </td>
             {% endfor %}
         </tr>
     </table>
+    </font>
 </small>
 </body>
 </html>
