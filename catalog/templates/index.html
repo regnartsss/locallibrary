@@ -1,51 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
-    <meta http-equiv="Refresh" content="60"/>
-    {% block title %}<title>Мониторинг Восточная Сибирь</title>{% endblock %}
     <meta charset="utf-8">
+    <meta http-equiv="Refresh" content="60"/>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Мониторинг Восточная Сибирь</title>
     {% load static %}
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
 </head>
-{% block content %}
+<body>
 <small>
-    <!--    <p>Последнее обновление {{time}} <i>🟢 - Провайдер работает, 🔴 - Провайдер не работает, ⚪ - Провайдер не настроен или  его нет, "⚫" - SDWAN</i> </p>-->
-    <font size="2">
-        <table>
+    <!-- <p>Последнее обновление {{ time }} <i>🟢 - Провайдер работает, 🔴 - Провайдер не работает, ⚪ - Провайдер не настроен или его нет, "⚫" - SDWAN</i></p> -->
+    <table>
+        <tr>
             {% for entry in kod %}
             <td valign="top">
                 {% for v in entry.1 %}
                 ||
-                {{v.0}}
-                {{v.1}}
-                {{v.2}}
-                {{v.3}}
-
+                {{ v.0 }}
+                {{ v.1 }}
+                {{ v.2 }}
+                {{ v.3 }}
                 <br>
                 {% endfor %}
             </td>
             {% endfor %}
-        </table>
+        </tr>
+    </table>
 
-    </font>
-    <!-- <p><i>Регистраторы</i> | 🟥 - Не доступен |  Состояние дисков / Состояние камер / Скрипт</p>-->
-    <font size="2">
-        <table>
+    <!-- <p><i>Регистраторы</i> | 🟥 - Не доступен | Состояние дисков / Состояние камер / Скрипт</p> -->
+    <table>
+        <tr>
             {% for entry in reg %}
             <td valign="top">
                 {% for v in entry.1 %}
                 ||
-                {{v.2}}
-                {{v.0}}
+                {{ v.1 }}
+                {{ v.0 }}
+                {{ v.2 }}
+                {{ v.4 }}
+                {{ v.5 }}
                 <br>
                 {% endfor %}
             </td>
             {% endfor %}
-        </table>
-    </font>
+        </tr>
+    </table>
 </small>
-
-{% endblock %}
-
-<!--</html>-->
+</body>
+</html>
