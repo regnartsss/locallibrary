@@ -15,24 +15,25 @@ html, body {
     position: absolute;
     top: 0;
     left: 0;
-    display: inline-block;
     transform-origin: 0 0;
-    white-space: nowrap;
+    width: max-content;
+    max-width: none;
     padding: 2px;
-    font-size: 12px;
-    line-height: 1.25;
+    font-size: x-small;
+    line-height: 1.2;
 }
 
 #dashboard table {
     border-collapse: collapse;
-    display: inline-table;
-    vertical-align: top;
+    width: auto;
+    margin: 0;
 }
 
 #dashboard td {
     vertical-align: top;
     padding: 0 2px;
     white-space: nowrap;
+    font-size: x-small;
 }
 
 .sidebar-nav {

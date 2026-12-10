@@ -10,11 +10,11 @@
 </head>
 <body>
 <div id="dashboard">
-    <!-- <p>Последнее обновление {{ time }} <i>🟢 - Провайдер работает, 🔴 - Провайдер не работает, ⚪ - Провайдер не настроен или его нет, "⚫" - SDWAN</i></p> -->
+    <!-- <p>Последнее обновление {{ time }}</p> -->
     <table>
         <tr>
             {% for entry in kod %}
-            <td>
+            <td valign="top">
                 {% for v in entry.1 %}
                 ||
                 {{ v.0 }}
@@ -28,11 +28,11 @@
         </tr>
     </table>
 
-    <!-- <p><i>Регистраторы</i> | 🟥 - Не доступен | Состояние дисков / Состояние камер / Скрипт</p> -->
+    <!-- регистраторы: диск + имя -->
     <table>
         <tr>
             {% for entry in reg %}
-            <td>
+            <td valign="top">
                 {% for v in entry.1 %}
                 ||
                 {{ v.2 }}
@@ -47,14 +47,14 @@
 <script>
 (function () {
     var board = document.getElementById('dashboard');
-    var pad = 8;
+    var pad = 4;
 
     function fit() {
         board.style.transform = 'scale(1)';
-        var cw = board.scrollWidth;
-        var ch = board.scrollHeight;
-        var vw = window.innerWidth - pad;
-        var vh = window.innerHeight - pad;
+        var cw = board.offsetWidth;
+        var ch = board.offsetHeight;
+        var vw = document.documentElement.clientWidth - pad;
+        var vh = document.documentElement.clientHeight - pad;
         if (!cw || !ch) return;
         var scale = Math.min(vw / cw, vh / ch);
         board.style.transform = 'scale(' + scale + ')';
@@ -65,7 +65,9 @@
     if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(fit);
     }
-    fit();
+    // повтор после отрисовки эмодзи/шрифтов
+    setTimeout(fit, 50);
+    setTimeout(fit, 300);
 })();
 </script>
 </body>
