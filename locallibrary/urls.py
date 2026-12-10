@@ -16,9 +16,11 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include
 from django.urls import path
+from django.urls import re_path
 from django.views.generic import RedirectView
 from django.conf import settings
 from django.conf.urls.static import static
+from catalog.views import cpu_compare
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -29,6 +31,7 @@ urlpatterns += [
 
 urlpatterns += [
     path('', RedirectView.as_view(url='/catalog/', permanent=True)),
+    re_path(r'^cpu/(?P<path>.*)$', cpu_compare, name='cpu_compare'),
 ]
 
 urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

@@ -2,7 +2,18 @@ import os
 from datetime import datetime
 
 import psycopg2
+from django.conf import settings
 from django.shortcuts import render
+from django.views.static import serve
+
+
+CPU_ROOT = os.path.join(settings.BASE_DIR, 'cpu_compare')
+
+
+def cpu_compare(request, path=''):
+    if not path or path.endswith('/'):
+        path = path + 'index.html'
+    return serve(request, path, document_root=CPU_ROOT)
 
 
 HOST = os.environ.get('MONITOR_DB_HOST', 'localhost')

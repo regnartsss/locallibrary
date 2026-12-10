@@ -37,6 +37,26 @@ html, body {
     font-size: x-small;
 }
 
+#cpu-link {
+    position: fixed;
+    right: 8px;
+    bottom: 6px;
+    z-index: 20;
+    font: 600 12px/1 system-ui, Arial, sans-serif;
+    color: #1d4ed8;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #93c5fd;
+    border-radius: 8px;
+    padding: 6px 10px;
+    text-decoration: none;
+}
+
+#cpu-link:hover {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+}
+
 .sidebar-nav {
     margin-top: 20px;
     padding: 0;

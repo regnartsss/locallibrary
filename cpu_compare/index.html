@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="copyright" content="chaynikam.info"/>
+<title>Сравнение процессоров</title>
+<link rel="icon" href="img/favicon.ico" type="image/x-icon">
+<link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="css/css.css" type="text/css" media="screen"/>
+<style>
+div.posic {width: 49%; margin-bottom: 20px}
+div.pohh {display: table; float: left; font: 700 13px/24px tahoma; color: #e2e8f0; border-left: 4px solid #4a7cff; padding: 5px 10px; margin-left: 3%}
+a.anaa {font: 400 13px/22px tahoma; color: #cbd5e1; margin-left: 10px}
+a.anaa:hover {color: #4a7cff}
+div.spisokcpu {padding: 5px 0; border-bottom: 1px solid #334155; cursor: pointer; color: #e2e8f0; font: 400 13px arial}
+span.spisokcpu {color: #64748b; font: italic 400 10px arial;}
+div.spisokcpu:hover {background-color: #2563eb; color: #ffffff}
+div.spisokcpu.added {background-color: #1e3a8a; color: #bfdbfe}
+div.cpuname {word-wrap: normal; overflow-wrap: normal; white-space: normal; line-height: 18px}
+td.td6 {overflow-wrap: normal; word-wrap: normal}
+#tablewrap {width: 100%;}
+#tableblll {max-width: none !important;}
+#table1 tr:first-child td {border-top: 0 !important}
+#table1 td:last-child {border-right: 0 !important}
+input::-moz-placeholder {color: #64748b}
+input::-webkit-input-placeholder {color: #64748b}
+input:-ms-input-placeholder {color: #64748b}
+input::-ms-input-placeholder {color: #64748b}
+input::placeholder {color: #64748b}
+a.knopkass {padding: 2px 8px; border: 1px solid #ccc; border-radius: 3px; display: table; margin: 0px 0px 20px 0px; font: 400 16px/16px arial}
+a.knopkass:hover {box-shadow: 2px 2px 3px #ccc}
+a.dlbtn {display: inline-block; margin-left: 10px; padding: 4px 18px; background: linear-gradient(#4a7cff, #2563eb); border: 1px solid #1d4ed8; border-radius: 8px; color: #ffffff; font: 700 12px/18px arial; text-decoration: none; cursor: pointer; box-shadow: 0 2px 6px rgba(74,124,255,0.4); vertical-align: middle}
+a.dlbtn:hover {background: linear-gradient(#5f8bff, #3b6ff0)}
+a.dlbtn:active {box-shadow: inset 1px 1px 3px rgba(0,0,0,0.3)}
+div.expbar {padding: 10px 16px; border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; background: rgba(20,45,100,0.85); box-shadow: 0 4px 14px rgba(0,0,0,0.4); font: 400 16px/24px georgia; color: #e2e8f0}
+body {background: radial-gradient(circle at top, #0f1f44, #08122b)}
+::-webkit-scrollbar {width: 12px; height: 12px}
+::-webkit-scrollbar-track {background: #0f172a}
+::-webkit-scrollbar-thumb {background: #2563eb; border-radius: 6px; border: 2px solid #0f172a}
+::-webkit-scrollbar-thumb:hover {background: #4a7cff}
+::-webkit-scrollbar-corner {background: #0f172a}
+html {scrollbar-color: #2563eb #0f172a}
+#tableblll {scrollbar-color: #2563eb #0f172a}
+#yyyry select, #yyyry input[type=text] {background-color: #0f172a; color: #ffffff; border: 1px solid #334155; border-radius: 8px; padding: 6px 8px; font-size: 13px; font-family: arial; box-sizing: border-box}
+#yyyry select:focus, #yyyry input[type=text]:focus {border-color: #4a7cff; outline: none; box-shadow: 0 0 0 2px rgba(74,124,255,0.35)}
+#yyyry input[type=button] {background-color: #2563eb; color: #ffffff; border: 1px solid #1d4ed8; padding: 8px 16px; border-radius: 10px; font: 600 13px arial; cursor: pointer}
+#yyyry input[type=button]:hover {background-color: #4a7cff}
+#yyyry input[type=button]:active {box-shadow: inset 1px 1px 3px rgba(0,0,0,0.3)}
+.hub-back{position:fixed;top:25px;left:12px;z-index:99999;display:inline-flex;align-items:center;gap:6px;background:rgba(20,45,100,.92);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:8px 14px;font:600 13px system-ui,-apple-system,Arial,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.4);transition:.15s ease}
+.hub-back:hover{background:#4a7cff;border-color:#4a7cff}
+
+@media (max-width: 890px){
+div.posic {width: 100%}
+}
+@media (max-width: 560px){
+div.pohh {display: none}
+}
+@keyframes aboutBlink {
+0%, 100% {background: #dc2626; border-color: #ff0000; color: #fff; box-shadow: 0 0 10px 4px rgba(255,0,0,0.85)}
+50% {background: #ff5555; border-color: #ff3333; color: #fff; box-shadow: 0 0 26px 12px rgba(255,0,0,1)}
+}
+#aboutBtn.blink {animation: aboutBlink 0.3s infinite}
+#customTooltip {
+position: fixed;
+display: none;
+z-index: 999999;
+max-width: 340px;
+background: rgba(13, 27, 62, 0.92);
+border: 2px solid #ffffff;
+box-shadow: 0 0 14px rgba(255, 255, 255, 0.45), 0 6px 20px rgba(0, 0, 0, 0.55);
+border-radius: 14px;
+padding: 10px 16px;
+font: 500 15px/20px system-ui, Arial, sans-serif;
+color: #ffffff;
+text-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+pointer-events: none;
+}
+</style>
+</head>
+<body>
+
+<div class="header" style="position: relative; z-index: 1000; width: 100%; max-width: none; margin: 0; display: block; background: #0f172a; border-bottom: 2px solid #4a7cff; min-height: 0; height: auto; padding: 16px 0">
+	<div style="display: flex; align-items: center; justify-content: center; gap: 14px">
+		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="52" height="52">
+			<defs><linearGradient id="icctg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a7cff"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs>
+			<rect x="9" y="5" width="10" height="4" rx="2" fill="#93c5fd"/>
+			<rect x="45" y="5" width="10" height="4" rx="2" fill="#93c5fd"/>
+			<rect x="9" y="55" width="10" height="4" rx="2" fill="#93c5fd"/>
+			<rect x="45" y="55" width="10" height="4" rx="2" fill="#93c5fd"/>
+			<rect x="2" y="22" width="4" height="10" rx="2" fill="#93c5fd"/>
+			<rect x="2" y="38" width="4" height="10" rx="2" fill="#93c5fd"/>
+			<rect x="58" y="22" width="4" height="10" rx="2" fill="#93c5fd"/>
+			<rect x="58" y="38" width="4" height="10" rx="2" fill="#93c5fd"/>
+			<rect x="10" y="10" width="44" height="44" rx="12" fill="url(#icctg)"/>
+			<rect x="19" y="19" width="26" height="26" rx="6" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+			<text x="32" y="37.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="10" fill="#ffffff">ICCT</text>
+		</svg>
+		<div style="text-align: left">
+			<div style="font: 700 22px/26px system-ui, Arial, sans-serif; color: #ffffff">iLeech Tools</div>
+			<div style="font: 400 13px/16px system-ui, Arial, sans-serif; color: #b9c7ff">CPU Compare Tool</div>
+		</div>
+	</div>
+</div>
+
+<div class="verh" style="position:relative; z-index: 999; width: 100%; padding: 0 0 20px 0; margin: 0; display: flex; align-items: center; flex-wrap: wrap">
+	<h1 class="zaglavie" style="text-align: left; margin: 8px 0 0 100px; font-size: 26px; line-height: 30px; color: #f1f5f9">
+		Сравнение процессоров	</h1>
+	<div id="divtoclose1" style="position: relative;width:322px;margin: 8px 100px 0 auto">		<div id="divopenaddcpu" style="width:320px;border:1px solid #2563eb;background-color: #2563eb;text-align: center; color: #fff; padding: 8px 0 3px 0; font: 400 14px arial; cursor: pointer" data-tooltip="Добавление к сравнению процессора из каталога" onmousedown="divaddcpu();return false">
+			Добавить процессор			<br/>
+			<span id="spancount" style="font: 400 9px tahoma; color: #bfdbfe">
+				(доступно: 4240)			</span>
+		</div>
+		<div id="cpuspisok" style="width:320px; border:1px solid #2563eb; position: absolute; right: 0px; top: 40px; padding: 0 0 8px 0; font: 700 12px arial; background-color: #1e293b; text-align: center;box-shadow: 0 10px 10px rgba(0,0,0,0.5); display: none">
+			<div id="yyyry" style="width: 100%; background-color: #2563eb; padding: 12px 12px 10px 12px; border-top: 1px solid #2563eb; text-align: left; position: relative; box-sizing: border-box">
+				<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px">
+					<div>
+						<div style="font: 600 13px/16px arial; color: #ffffff; margin-bottom: 4px">Vendor:</div>
+						<select style="width: 100%" id="amdcheckc" onchange="renewcpus ()">
+							<option value=""></option>
+							<option value="AMD">AMD</option>
+							<option value="Intel">Intel</option>
+						</select>
+					</div>
+					<div>
+						<div style="font: 600 13px/16px arial; color: #ffffff; margin-bottom: 4px">Ядер:</div>
+						<select style="width: 100%" id="numofcores" onchange="renewcpus ()">
+							<option value="0"></option>
+							<option value="1">1</option>
+							<option value="2">2</option>
+							<option value="3">3</option>
+							<option value="4">4</option>
+							<option value="6">6</option>
+							<option value="8">8</option>
+							<option value="12">12</option>
+							<option value="16">16</option>
+							<option value="24">24</option>
+							<option value="32">32</option>
+							<option value="33">&gt; 32</option>
+						</select>
+					</div>
+					<div>
+						<div style="font: 600 13px/16px arial; color: #ffffff; margin-bottom: 4px">IGPU:</div>
+						<select style="width: 100%" id="igpuex" onchange="renewcpus ()">
+							<option selected value=""></option>
+							<option value="y">Есть</option>
+							<option value="n">Нет</option>
+						</select>
+					</div>
+					<div>
+						<div style="font: 600 13px/16px arial; color: #ffffff; margin-bottom: 4px">max.TDP:</div>
+						<input id="maxtdp" type="text" style="width: 100%" placeholder="напр. 95" oninput="this.value = parseInt(this.value.replace(/[^-0-9]/gim,'')*1); if(this.value == 0) {this.value = ''}; renewcpus ()" value=""/>
+					</div>
+					<div style="grid-column: 1 / -1">
+						<div style="font: 600 13px/16px arial; color: #ffffff; margin-bottom: 4px">Архитектура (ядро):</div>
+						<select style="width: 100%" id="arch" onchange="renewcpus ()">
+							<option value=""></option>
+							<optgroup label="Intel" id="intd"></optgroup>
+							<optgroup label="AMD" id="amdd"></optgroup>
+						</select>
+					</div>
+					<div style="grid-column: 1 / -1">
+						<div style="font: 600 13px/16px arial; color: #ffffff; margin-bottom: 4px">Socket:</div>
+						<select style="width: 100%" id="sock" onchange="renewcpus ()">
+							<option value=""></option>
+							<optgroup label="Intel" id="intsd"></optgroup>
+							<optgroup label="AMD" id="amdsd"></optgroup>
+						</select>
+					</div>
+					<div style="grid-column: 1 / -1">
+						<div style="font: 600 13px/16px arial; color: #ffffff; margin-bottom: 4px">Поиск по названию:</div>
+						<input id="polecpusearch" type="text" style="width: 100%" placeholder="Введите название (латиницей)" oninput="renewcpus ()" value="">
+					</div>
+				</div>
+				<div style="text-align: right; margin-top: 10px">
+					<input type="button" value="Очистить фильтры" onclick="clearELEMENT ('yyyry');renewcpus()"/>
+				</div>
+			</div>
+			<div style="font: 400 11px/14px arial; margin: 6px 0 2px 0; color: #93c5fd">
+				Найдено:
+				<span id="kol_vo"></span>
+			</div>
+			<div style="width: 305px; border:1px solid #334155; min-height:100px; max-height: 300px; background-color: #0f172a; margin: 0 0 0 7px; overflow-y: auto; font: 400 12px arial" id="containercpuspisok">
+			</div>
+		</div>
+	</div>
+</div>
+
+<div id="content" class="content" style="width: calc(100% - 200px); max-width: none; float: none; display: block; margin-left: auto; margin-right: auto">
+
+<div id="articlebody" itemprop="articleBody">
+<div id="tablewrap">
+<div id="tableblll" style="background-color: #0f172a; border: 2px solid #2563eb; box-sizing: border-box; width: 100%; overflow-x: auto">
+	<table id="table1" style="border-collapse: collapse;margin: 0; table-layout: fixed">
+		<tr id="trtr">
+			<td class="td5" style="position: sticky; left: 0; z-index: 3">
+			<svg id="imgseton" onclick="tablesettingscl()" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="#ffffff" style="cursor: pointer; margin: 5px 0 0 5px" data-tooltip="Фильтры отображаемых в таблице сравнения строк данных"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+				<div id="tablesettings" style="display: none; position: absolute; left: 8px; top: 42px; width: 260px; min-height: 300px; background-color: #1e293b; border: 1px solid #334155; color: #ffffff; padding-bottom: 5px; box-shadow: 0 0 15px #000000;text-align: left; z-index: 1000">
+					<div style="width: 98%; background-color: #2563eb; color: #fff; padding: 2px 1%">
+						&#9728; Отображаемые данные					</div>
+					<span><input id="yearofprod" type="checkbox" onclick = "trhiden();" checked/> Год выхода</span><br/><span><input id="cpucategory" type="checkbox" onclick = "trhiden();" checked/> Категория</span><br/><span><input id="cpusocket" type="checkbox" onclick = "trhiden();" checked/> Socket</span><br/><span><input id="numofcores" type="checkbox" onclick = "trhiden();" checked/> Ядер</span><br/><span><input id="numofthreads" type="checkbox" onclick = "trhiden();" checked/> Потоков</span><br/><span><input id="basefreq" type="checkbox" onclick = "trhiden();" checked/> Базовая частота</span><br/><span><input id="turbofreq" type="checkbox" onclick = "trhiden();" checked/> Авторазгон</span><br/><span><input id="cachel1" type="checkbox" onclick = "trhiden();" checked/> Кэш L1, КБ</span><br/><span><input id="cachel2" type="checkbox" onclick = "trhiden();" checked/> Кэш L2, КБ</span><br/><span><input id="cachel3" type="checkbox" onclick = "trhiden();" checked/> Кэш L3, КБ</span><br/><span><input id="cpucore" type="checkbox" onclick = "trhiden();" checked/> Архитектура (ядро)</span><br/><span><input id="lithography" type="checkbox" onclick = "trhiden();" checked/> Техпроцесс</span><br/><span><input id="transistors" type="checkbox" onclick = "trhiden();" checked/> Транзисторов, млн</span><br/><span><input id="tdp" type="checkbox" onclick = "trhiden();" checked/> TDP</span><br/><span><input id="maxtemp" type="checkbox" onclick = "trhiden();" checked/> Макс. температура</span><br/><span><input id="bus" type="checkbox" onclick = "trhiden();" checked/> Шина</span><br/><span><input id="graphics" type="checkbox" onclick = "trhiden();" checked/> Встроенная графика</span><br/><span><input id="memorycontroller" type="checkbox" onclick = "trhiden();" checked/> Память (RAM)</span><br/><span><input id="pciecontroller" type="checkbox" onclick = "trhiden();" checked/> PCIe</span><br/><span><input id="perif" type="checkbox" onclick = "trhiden();" checked/> Встроенные модули</span><br/><span><input id="instructions" type="checkbox" onclick = "trhiden();" checked/> Инструкции и технологии</span><br/><span><input id="others" type="checkbox" onclick = "trhiden();" checked/> Другие особенности</span><br/><span><input id="rating" type="checkbox" onclick = "trhiden();" checked/> Общий рэйтинг быстродействия</span><br/>
+				</div>
+				<div style="position: absolute; right: 5px; top: 10px; font: 400 12px/12px arial; text-align: center; cursor: pointer" data-tooltip="Очистка таблицы сравнения" onclick="clearAll()">
+					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="#ffffff" style="vertical-align: middle"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+				</div>
+			</td>
+			<!-- CPU header cells will be injected here -->
+		</tr>
+		<!-- data rows will be injected here -->
+	</table>
+</div>
+</div>
+
+<div id="expbar1" class="expbar" style="margin: 8px 0 10px 0">
+	Скачать собранную таблицу сравнения:
+	<a href="#" onclick="dlTableJpeg(); return false" class="dlbtn">JPEG</a>
+	<a href="#" onclick="dlTableXls(); return false" class="dlbtn">Excel</a>
+</div>
+
+<div id="ratingSec" class="posic" style="width: 100%; box-sizing: border-box; display: none"></div>
+
+<div id="expbar2" class="expbar" style="width: 100%; box-sizing: border-box; margin: 8px 0 30px 0">
+	Скачать общий рейтинг быстродействия:
+	<a href="#" onclick="dlRatingJpeg(); return false" class="dlbtn">JPEG</a>
+	<a href="#" onclick="dlRatingXls(); return false" class="dlbtn">Excel</a>
+</div>
+
+<div id="benches" style="width: 100%">
+	<div id="passmark" class="posic" style="float: left"></div>
+	<div id="geekbench" class="posic" style="float: right"></div>
+	<div id="cinebench15" class="posic" style="float: left"></div>
+	<div id="cinebench11" class="posic" style="float: right"></div>
+	<div id="x264" class="posic" style="float: left"></div>
+	<div id="winrar" class="posic" style="float: right"></div>
+	<div id="mark3d" class="posic" style="float: left"></div>
+</div>
+
+</div>
+</div>
+
+<div style="clear: both"></div>
+
+<div id="dragpol" style="display: none; position: absolute; background-color: red; z-index: 999; width: 2px"></div>
+<div id="drag" style="display: none; position: fixed; top: 0; left: 0; background-color: #334155; opacity: 0.9; color: #fff; font: 400 12px/12px arial; z-index: 1000"></div>
+<input id="arrqery" type="text" style="display: none" value=""/>
+
+<div class="podval" style="margin-top: 40px"></div>
+
+<div id="aboutOverlay" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 20000; background: rgba(2,6,17,0.9); overflow-y: auto">
+	<div style="max-width: 720px; margin: 6vh auto 40px; background: #0f172a; border: 1px solid #334155; border-radius: 16px; box-shadow: 0 0 40px rgba(0,0,0,0.8); padding: 28px 32px; color: #e2e8f0">
+		<div style="display: flex; justify-content: space-between; align-items: center">
+			<div style="font: 800 32px/36px system-ui, Arial, sans-serif; color: #ff2222; text-shadow: 0 0 16px rgba(255,0,0,0.8)">ДИСКЛЕЙМЕР!</div>
+			<span onclick="closeAbout()" title="Закрыть" style="cursor: pointer; font: 400 32px/32px arial; color: #94a3b8; padding: 0 6px">&#215;</span>
+		</div>
+		<div style="font: 400 15px/24px arial; margin: 12px 0 0">
+			Данный ресурс является дополненной и улучшенной версией существующего ресурса
+			<a href="https://www.chaynikam.info/en/cpu_comparison.html" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 9px; margin: 12px 0; padding: 9px 18px; background: #1e3a8a; border: 1px solid #4a7cff; border-radius: 10px; color: #ffffff; text-decoration: none; font: 700 15px/15px system-ui, Arial, sans-serif; box-shadow: 0 2px 10px rgba(37,99,235,0.4)">
+				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="22" height="22">
+					<rect x="14" y="20" width="36" height="20" rx="6" fill="#93c5fd"/>
+					<path d="M22 42c0 5 5 8 10 8s10-3 10-8" fill="none" stroke="#93c5fd" stroke-width="3"/>
+					<path d="M24 16h4m8 0h4" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/>
+					<circle cx="32" cy="12" r="2.2" fill="#93c5fd"/>
+				</svg>
+				Chaynikam.Info
+			</a><br/>
+			Этот ресурс имеет ряд существенных дополнений к функционалу оригинального компаратора, но не претендует на авторские или иные права на функционал.<br/><br/>
+			Данный ресурс является форком оригинального.<br/><br/>
+			Если автор оригинального ресурса имеет желание связаться со мной — прошу его писать в мой канал в Telegram: <a href="https://t.me/iLeechWakeUp" target="_blank" rel="noopener" style="color: #4a7cff; text-decoration: none">t.me/iLeechWakeUp</a>
+		</div>
+		<div style="font: 800 17px/22px system-ui, Arial, sans-serif; color: #bfdbfe; margin: 18px 0 8px">Добавленный функционал:</div>
+		<ul style="margin: 0 0 8px 22px; padding: 0; font: 400 14px/25px arial; color: #e2e8f0">
+			<li>Возможность добавлять к сравнению более 6 процессоров</li>
+			<li>Возможность упорядочивания по любому из сравниваемых параметров</li>
+			<li>Множественное добавление процессоров к сравнению через Ctrl+Click (ЛКМ)</li>
+			<li>Выгрузка JPEG и EXCEL таблиц сравнения и общего рэйтинга производительности процессоров.</li>
+			<li>Тёмный интерфейс</li>
+		</ul>
+		<div style="text-align: right; margin-top: 16px">
+			<button type="button" onclick="closeAbout()" style="cursor: pointer; font: 700 14px/14px arial; color: #ffffff; background: #2563eb; border: 1px solid #4a7cff; border-radius: 8px; padding: 10px 24px">Закрыть</button>
+		</div>
+	</div>
+</div>
+
+<script src="cpus.js"></script>
+<script src="bench.js"></script>
+<script>
+function showAbout(){
+  document.getElementById('aboutOverlay').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+}
+function closeAbout(){
+  document.getElementById('aboutOverlay').style.display = 'none';
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') closeAbout();
+});
+window.addEventListener('load', function(){
+  var b = document.getElementById('aboutBtn');
+  if (b){
+    b.classList.add('blink');
+    setTimeout(function(){ b.classList.remove('blink'); }, 60000);
+  }
+});
+(function(){
+  var tip = document.createElement('div');
+  tip.id = 'customTooltip';
+  document.body.appendChild(tip);
+  var current = null, timer = null, lx = 0, ly = 0;
+  function place(){
+    var r = tip.getBoundingClientRect();
+    var x = lx + 14, y = ly + 16;
+    var vw = document.documentElement.clientWidth;
+    var vh = document.documentElement.clientHeight;
+    if (x + r.width > vw - 6) x = lx - r.width - 10;
+    if (y + r.height > vh - 6) y = ly - r.height - 10;
+    if (x < 6) x = 6;
+    if (y < 6) y = 6;
+    tip.style.left = x + 'px';
+    tip.style.top = y + 'px';
+  }
+  function hide(){
+    clearTimeout(timer);
+    current = null;
+    tip.style.display = 'none';
+  }
+  document.addEventListener('mouseover', function(e){
+    var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+    if (el && el !== current){
+      current = el;
+      lx = e.clientX; ly = e.clientY;
+      tip.textContent = el.getAttribute('data-tooltip');
+      clearTimeout(timer);
+      timer = setTimeout(function(){
+        tip.style.display = 'block';
+        place();
+      }, 150);
+    }
+  });
+  document.addEventListener('mousemove', function(e){
+    lx = e.clientX; ly = e.clientY;
+    if (current && tip.style.display === 'block') place();
+  });
+  document.addEventListener('mouseout', function(e){
+    if (e.target && e.target.closest && e.target.closest('[data-tooltip]') === current) hide();
+  });
+})();
+</script>
+<script>
+var LIST = window.CPU_LIST, BENCH = window.CPU_BENCH;
+var BENCH_TYPES = ['rating','passmark','geekbenchmulti','geekbenchsingle','cinebench11m','cinebench11s','cinebench','cinebenchsingle','x264p1','x264p2','winrar','mark3d'];
+var BENCH_IDX = {};
+for (var bi = 0; bi < BENCH_TYPES.length; bi++) BENCH_IDX[BENCH_TYPES[bi]] = bi;
+
+var ROWS = [
+  ['yearofprod',      'Год выхода',          'f1'],
+  ['cpucategory',     'Категория',           'f2'],
+  ['cpusocket',       'Socket',              'f3'],
+  ['numofcores',      'Ядер',                'f4'],
+  ['numofthreads',    'Потоков',             'f5'],
+  ['basefreq',        'Базовая частота',     'f6'],
+  ['turbofreq',       'Авторазгон',          'f7'],
+  ['cachel1',         'Кэш L1, КБ',          'f13'],
+  ['cachel2',         'Кэш L2, КБ',          'f14'],
+  ['cachel3',         'Кэш L3, КБ',          'f15'],
+  ['cpucore',         'Архитектура (ядро)',  'f9'],
+  ['lithography',     'Техпроцесс',          'f10'],
+  ['transistors',     'Транзисторов, млн',   'f21'],
+  ['tdp',             'TDP',                 'f11'],
+  ['maxtemp',         'Макс. температура',   'f12'],
+  ['bus',             'Шина',                'f20'],
+  ['graphics',        'Встроенная графика',  'f16'],
+  ['memorycontroller','Память (RAM)',        'f17'],
+  ['pciecontroller',  'PCIe',                'f18'],
+  ['perif',           'Встроенные модули',   'f19'],
+  ['instructions',    'Инструкции и технологии', 'inst'],
+  ['others',          'Другие особенности',  'other'],
+  ['rating',          'Общий рэйтинг быстродействия', 'rating']
+];
+
+var selected = [];
+var poss = 0;
+var sortState = { f: null, dir: 1 };
+
+function sortValue(id, f){
+  if (f === 'rating'){
+    var rb = benchVal(id, 'rating');
+    return rb ? rb.v : null;
+  }
+  if (f === 'inst'){
+    var a = window.CPU_INST[id];
+    return a ? a.length : null;
+  }
+  if (f === 'other'){
+    return String(LIST[id][8] || '').trim() === 'есть' ? 1 : 0;
+  }
+  var raw = String(LIST[id][parseInt(f.slice(1), 10)] == null ? '' : LIST[id][parseInt(f.slice(1), 10)]).trim();
+  if (!raw) return null;
+  var m = raw.match(/(\d+(?:[.,]\d+)?)/);
+  return m ? parseFloat(m[1].replace(',', '.')) : raw;
+}
+function sortBy(f){
+  var st = sortState;
+  if (st.f === f) st.dir = -st.dir;
+  else { st.f = f; st.dir = 1; }
+  var vals = selected.map(function(id){ return { id: id, v: sortValue(id, f) }; });
+  vals.sort(function(x, y){
+    var a = x.v, b = y.v;
+    if (a === null && b === null) return 0;
+    if (a === null) return 1;
+    if (b === null) return -1;
+    var d;
+    if (typeof a === 'number' && typeof b === 'number') d = a - b;
+    else d = String(a).localeCompare(String(b), 'ru');
+    return st.dir * d;
+  });
+  selected = vals.map(function(x){ return x.id; });
+  document.getElementById('arrqery').value = selected.join('&');
+  renderAll();
+  updateUrl();
+}
+
+window.onscroll = function(){ poss = window.pageYOffset || document.documentElement.scrollTop || 0; };
+
+/* ---------- утилиты ---------- */
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function vendorOf(id){ var n = LIST[id][0]; return n.indexOf('AMD ') === 0 ? 'AMD' : 'Intel'; }
+function numVal(id, fi){
+  var v = String(LIST[id][fi] == null ? '' : LIST[id][fi]).trim();
+  if (!v) return null;
+  var m = v.match(/(\d+(?:\.\d+)?)/);
+  return m ? parseFloat(m[1].replace(',','.')) : null;
+}
+function parseTdp(id){
+  var v = String(LIST[id][11] == null ? '' : LIST[id][11]), m = v.match(/(\d+(?:[.,]\d+)?)/);
+  return m ? parseFloat(m[1].replace(',','.')) : NaN;
+}
+function hasIgpu(id){
+  var v = String(LIST[id][16] == null ? '' : LIST[id][16]).trim();
+  return v !== '' && v.toLowerCase().indexOf('нет') !== 0;
+}
+function benchVal(id, type){
+  var b = BENCH[id];
+  if (!b) return null;
+  var v = b[BENCH_IDX[type]];
+  if (v === undefined || v === null) return null;
+  var s = String(v).trim();
+  var approx = s.charAt(0) === '~';
+  s = s.replace(/[^\d.,-]/g, '');
+  if (!s) return null;
+  var n = parseFloat(s.replace(',', '.'));
+  if (!isFinite(n) || n <= 0) return null;
+  return { v: n, approx: approx };
+}
+function cellVal(id, f){
+  var c = LIST[id];
+  if (f === 'inst'){
+    var a = window.CPU_INST[id];
+    if (!a || !a.length) return '';
+    return a.map(function(x){ return '&#8226; ' + esc(x) + '<br/>'; }).join('');
+  }
+  if (f === 'other'){
+    var out = [];
+    if (String(c[8] || '').trim() === 'есть') out.push('Разблок. множитель');
+    if (!out.length) return '';
+    return out.map(function(x){ return '&#8226; ' + esc(x) + '<br/>'; }).join('');
+  }
+  if (f === 'rating'){
+    var rb = benchVal(id, 'rating');
+    if (!rb) return '';
+    return (rb.approx ? '~' : '') + String(Math.round(rb.v));
+  }
+  return esc(c[parseInt(f.slice(1), 10)]);
+}
+
+/* ---------- фильтры: уникальные значения ---------- */
+function fillGroups(){
+  var archI = {}, archA = {}, sockI = {}, sockA = {};
+  var keys = Object.keys(LIST);
+  for (var i = 0; i < keys.length; i++){
+    var c = LIST[keys[i]];
+    if (c[9]) (vendorOf(keys[i]) === 'AMD' ? archA : archI)[c[9]] = 1;
+    if (c[3]) (vendorOf(keys[i]) === 'AMD' ? sockA : sockI)[c[3]] = 1;
+  }
+  document.getElementById('intd').innerHTML = mkOpts(archI);
+  document.getElementById('amdd').innerHTML = mkOpts(archA);
+  document.getElementById('intsd').innerHTML = mkOpts(sockI);
+  document.getElementById('amdsd').innerHTML = mkOpts(sockA);
+  document.getElementById('spancount').textContent = '(доступно: ' + keys.length + ')';
+}
+function mkOpts(map){
+  var k = Object.keys(map).sort(), h = '';
+  for (var i = 0; i < k.length; i++) h += '<option value="' + esc(k[i]) + '">' + esc(k[i]) + '</option>';
+  return h;
+}
+
+/* ---------- панель добавления ---------- */
+function divaddcpu(){
+  var cpus = document.getElementById('cpuspisok');
+  if (cpus.style.display == 'none'){ cpus.style.display = 'block'; renewcpus(); }
+  else cpus.style.display = 'none';
+}
+function clearELEMENT(a){
+  var block = document.getElementById(a);
+  var inp = block.getElementsByTagName('input');
+  for (var i = 0; i < inp.length; i++){
+    if (inp[i].type != 'button'){ inp[i].value = ''; inp[i].checked = false; }
+  }
+  var sel = block.getElementsByTagName('select');
+  for (var j = 0; j < sel.length; j++) sel[j].selectedIndex = 0;
+}
+function renewcpus(){
+  var c = document.getElementById('containercpuspisok');
+  c.innerHTML = '<img src="img/loader3.gif" style="margin-top:20px" alt=""/>';
+  document.getElementById('kol_vo').textContent = '';
+  var v = document.getElementById('amdcheckc').value;
+  if (v == ''){
+    document.getElementById('intd').style.display = 'block';  document.getElementById('amdd').style.display = 'block';
+    document.getElementById('intsd').style.display = 'block'; document.getElementById('amdsd').style.display = 'block';
+  } else if (v == 'AMD'){
+    document.getElementById('intd').style.display = 'none';   document.getElementById('amdd').style.display = 'block';
+    document.getElementById('intsd').style.display = 'none';  document.getElementById('amdsd').style.display = 'block';
+  } else {
+    document.getElementById('intd').style.display = 'block';  document.getElementById('amdd').style.display = 'none';
+    document.getElementById('intsd').style.display = 'block'; document.getElementById('amdsd').style.display = 'none';
+  }
+  var nc = document.getElementById('numofcores').value;
+  var ar = document.getElementById('arch').value;
+  var tdp = document.getElementById('maxtdp').value;
+  var ig = document.getElementById('igpuex').value;
+  var so = document.getElementById('sock').value;
+  var m = document.getElementById('polecpusearch').value.replace(/-/g,' ').replace(/_/g,' ').trim().toLowerCase();
+  var out = '', count = 0;
+  var keys = Object.keys(LIST);
+  for (var i = 0; i < keys.length; i++){
+    var id = keys[i], cpu = LIST[id];
+    if (v && vendorOf(id) !== v) continue;
+    if (nc != '0' && nc !== ''){
+      var n = numVal(id, 4);
+      if (n === null) continue;
+      if (nc == '33'){ if (n <= 32) continue; }
+      else if (n !== parseInt(nc, 10)) continue;
+    }
+    if (ar && cpu[9] !== ar) continue;
+    if (so && cpu[3] !== so) continue;
+    if (tdp !== '' && !(parseTdp(id) <= parseFloat(tdp))) continue;
+    if (ig && (ig === 'y') !== hasIgpu(id)) continue;
+    var name = cpu[0].toLowerCase().replace(/-/g,' ').replace(/_/g,' ');
+    if (m && name.indexOf(m) < 0) continue;
+    if (selected.indexOf(id) >= 0) continue;
+    count++;
+    var sum = [];
+    if (cpu[6]) sum.push(cpu[6]);
+    if (cpu[4]) sum.push(cpu[4] + ' яд.');
+    if (cpu[15]) sum.push(String(cpu[15]).replace(/\s/g,''));
+    if (cpu[3]) sum.push(cpu[3]);
+    out += '<div class="spisokcpu" data-id="' + id + '" title="' + (navigator.platform && /Mac/i.test(navigator.platform) ? 'Cmd' : 'Ctrl') + '+Клик — добавить без закрытия списка" onclick="addcputotable(\'' + id + '\', event)">' + esc(cpu[0]) +
+           '<br/><span class="spisokcpu">' + esc(sum.join(' / ')) + '</span></div>';
+  }
+  document.getElementById('kol_vo').textContent = count;
+  if (count === 0){
+    var rus = /[А-яЁёІіЇї]/.test(m);
+    c.innerHTML = 'Процессоров, удовлетворяющих условия поиска, не найдено.' +
+      (rus ? '<br/><br/>Попробуйте использовать <b>только английские буквы</b> и цифры.' : '');
+  } else {
+    c.innerHTML = out;
+  }
+}
+
+/* ---------- добавление / удаление ---------- */
+function updateUrl(){
+  try {
+    var q = buildQuery();
+    history.replaceState(null, '', q ? '?' + q : location.pathname);
+  } catch(e){}
+}
+function addcputotable(a, ev){
+  var multi = !!(ev && (ev.ctrlKey || ev.metaKey));
+  var el = document.querySelector('#containercpuspisok .spisokcpu[data-id="' + a + '"]');
+  var idx = selected.indexOf(a);
+  if (multi){
+    if (idx >= 0){
+      selected.splice(idx, 1);
+      document.getElementById('arrqery').value = selected.join('&');
+      renderAll();
+      updateUrl();
+      if (el) el.className = 'spisokcpu';
+    } else {
+      selected.push(a);
+      document.getElementById('arrqery').value = selected.join('&');
+      renderAll();
+      updateUrl();
+      if (el) el.className = 'spisokcpu added';
+    }
+    if (ev && ev.preventDefault) ev.preventDefault();
+    return;
+  }
+  if (idx < 0){
+    selected.push(a);
+    document.getElementById('arrqery').value = selected.join('&');
+    renderAll();
+    updateUrl();
+  }
+  document.getElementById('cpuspisok').style.display = 'none';
+  var tb = document.getElementById('tableblll');
+  if (tb) tb.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function urlredag(a){
+  selected.splice(a, 1);
+  document.getElementById('arrqery').value = selected.join('&');
+  renderAll();
+  updateUrl();
+}
+function clearAll(){
+  selected = [];
+  document.getElementById('arrqery').value = '';
+  renderAll();
+  updateUrl();
+}
+
+function buildQuery(){
+  var q = selected.join('&');
+  var cb = document.getElementById('tablesettings').getElementsByTagName('input');
+  var bits = '';
+  for (var i = 0; i < cb.length; i++) bits += cb[i].checked ? '1' : '0';
+  var conf = parseInt(bits, 2);
+  if (conf != (1 << cb.length) - 1) q += 'conf=' + conf + 'on22';
+  var f = [
+    document.getElementById('amdcheckc').value.trim(),
+    document.getElementById('numofcores').value.trim(),
+    document.getElementById('arch').value.trim(),
+    document.getElementById('maxtdp').value.trim(),
+    document.getElementById('igpuex').value.trim(),
+    document.getElementById('sock').value.trim(),
+    document.getElementById('polecpusearch').value.trim()
+  ].join('`');
+  if (f != '`0``````') q += 'conf2=' + f;
+  return q;
+}
+
+/* ---------- настройки отображения ---------- */
+function tablesettingscl(){
+  var t = document.getElementById('tablesettings');
+  if (t.style.display == 'none'){
+    t.style.display = 'block';
+    document.getElementById('imgseton').style.fill = '#93c5fd';
+  } else {
+    t.style.display = 'none';
+    document.getElementById('imgseton').style.fill = '#ffffff';
+  }
+}
+function shade(c, p){
+  var r = parseInt(c.substr(1,2),16), g = parseInt(c.substr(3,2),16), b = parseInt(c.substr(5,2),16);
+  var k = function(v){ return p >= 0 ? Math.round(v + (255 - v) * p) : Math.round(v * (1 + p)); };
+  return 'rgb(' + k(r) + ', ' + k(g) + ', ' + k(b) + ')';
+}
+function trhiden(){
+  var a = document.getElementById('tablesettings').getElementsByTagName('input');
+  var z = a.length;
+  for (var i = z; i--;){
+    var tr = document.getElementById('tr' + a[i].id);
+    if (tr) tr.style.display = a[i].checked ? 'table-row' : 'none';
+  }
+  var b = document.getElementById('table1').getElementsByTagName('tr');
+  z = b.length; var j = 0;
+  for (i = z; i--;){
+    if (b[i].style.display != 'none'){
+      var zc = (j == 0) ? '#1e293b' : '#172554';
+      b[i].style.backgroundColor = zc;
+      var fc = b[i].getElementsByTagName('td')[0];
+      if (fc) fc.style.backgroundColor = shade(zc, -0.2);
+      j = 1 - j;
+    }
+  }
+}
+
+/* ---------- рендер таблицы ---------- */
+function renderAll(){
+  var head = document.getElementById('trtr');
+  var labFont = '400 13px/14px arial';
+  var labW = 20;
+  for (var ri = 0; ri < ROWS.length; ri++){
+    labW = Math.max(labW, Math.ceil(tw(ROWS[ri][1], labFont)) + 20);
+  }
+  head.children[0].style.width = labW + 'px';
+  var cpuWs = [];
+  for (var wi = 0; wi < selected.length; wi++) cpuWs.push(CPUCOLW);
+  var total = labW;
+  for (var ci2 = 0; ci2 < cpuWs.length; ci2++) total += cpuWs[ci2];
+  total += 90 * Math.max(0, 6 - selected.length);
+  document.getElementById('table1').style.width = total + 'px';
+  while (head.children.length > 1) head.removeChild(head.lastChild);
+  for (var i = 0; i < selected.length; i++){
+    var id = selected[i];
+    var td = document.createElement('td');
+    td.className = 'td4';
+    td.style.position = 'relative';
+    td.style.width = cpuWs[i] + 'px';
+    td.style.height = '100px';
+    td.style.verticalAlign = 'middle';
+    td.style.overflow = 'hidden';
+    td.id = String(i + 1);
+    td.innerHTML =
+      '<div style="position:absolute; left:0; right:0; bottom:0; height:5px; background-color:#ffffff"></div>' +
+      '<span style="position: absolute; top: 1px; right: 5px; cursor:pointer; font:400 14px arial; color:#fff; z-index:2" ' +
+      'onmouseover="this.style.color=\'#d61900\'" onmouseout="this.style.color=\'#fff\'" onclick="urlredag(' + i + ')" data-tooltip="Удалить процессор из сравнения">&#215;</span>' +
+      '<img src="img/' + (vendorOf(id) === 'AMD' ? 'amdlogo.png' : 'intellogo.png') + '" style="height:23px; display:block; margin:3px auto 3px auto" draggable="false">' +
+      '<div draggable="true" class="cpuname" onmousedown="dragstart(' + (i + 1) + ',event); return false" ' +
+      'style="cursor: move; padding: 0 3px">' +
+      esc(LIST[id][0]) + '</div>';
+    head.appendChild(td);
+  }
+  for (var k = selected.length + 1; k <= 6; k++){
+    var td2 = document.createElement('td');
+    td2.className = 'td';
+    td2.style.width = '90px';
+    td2.style.height = '100px';
+    td2.style.verticalAlign = 'middle';
+    td2.textContent = 'CPU' + k;
+    head.appendChild(td2);
+  }
+  var tb = document.getElementById('table1');
+  while (tb.rows.length > 1) tb.deleteRow(1);
+  for (var r = 0; r < ROWS.length; r++){
+    var tr = document.createElement('tr');
+    tr.id = 'tr' + ROWS[r][0];
+    var lab = document.createElement('td');
+    lab.className = 'td1';
+    lab.style.cursor = 'pointer';
+    lab.title = 'Клик — сортировка процессоров по этой строке; повторный клик — обратный порядок';
+    lab.textContent = ROWS[r][1] + (ROWS[r][0] === sortState.f ? (sortState.dir > 0 ? ' \u25B2' : ' \u25BC') : '');
+    lab.onclick = (function(f){ return function(){ sortBy(f); }; })(ROWS[r][2]);
+    tr.appendChild(lab);
+    for (var ci = 0; ci < selected.length; ci++){
+      var tdv = document.createElement('td');
+      tdv.className = 'td6';
+      tdv.style.backgroundColor = 'transparent';
+      if (ROWS[r][2] === 'f17') tdv.style.textAlign = 'left';
+      if (ROWS[r][2] === 'inst' || ROWS[r][2] === 'other'){ tdv.style.textAlign = 'left'; tdv.style.fontSize = '10px'; }
+      if (ROWS[r][0] === 'perif'){
+        var mods = String(LIST[selected[ci]][19] || '').split('\n');
+        var modsHtml = [];
+        for (var mi = 0; mi < mods.length; mi++){
+          var mm = mods[mi].trim();
+          if (mm) modsHtml.push('<div>' + esc(mm) + '</div>');
+        }
+        tdv.innerHTML = modsHtml.join('');
+      } else {
+        tdv.innerHTML = cellVal(selected[ci], ROWS[r][2]);
+      }
+      tr.appendChild(tdv);
+    }
+    tb.appendChild(tr);
+  }
+  trhiden();
+  renderBenches();
+}
+
+/* ---------- перетаскивание колонок ---------- */
+var arrmove = ['',''];
+function dragstart(a, e){
+  arrmove[0] = a;
+  drag = document.getElementById('drag');
+  td = document.getElementById('trtr').getElementsByTagName('td')[a];
+  drag.style.display = 'block';
+  drag.innerHTML = td.innerHTML;
+  drag.style.width = td.offsetWidth + 'px';
+  drag.style.top = (e.clientY - drag.getBoundingClientRect().height / 2) + 'px';
+  drag.style.left = (e.clientX - drag.getBoundingClientRect().width / 2) + 'px';
+  var t = document.getElementById('tablesettings');
+  if (t.style.display != 'none') t.style.display = 'none';
+}
+document.body.addEventListener('mousemove', function (e) {
+  var draggg = document.getElementById('drag');
+  var trtr = document.getElementById('trtr');
+  if (draggg.style.display == 'block'){
+    var gb = draggg.getBoundingClientRect();
+    draggg.style.top = (e.clientY - gb.height / 2) + 'px';
+    draggg.style.left = (e.clientX - gb.width / 2) + 'px';
+    var trtrrr = trtr.getBoundingClientRect();
+    var dragpol = document.getElementById('dragpol');
+    if (trtrrr.top <= e.clientY && trtrrr.bottom + 120 >= e.clientY){
+      var ind = 0;
+      var tds = trtr.getElementsByTagName('td');
+      for (var i = 1; tds[i] && tds[i].className == 'td4'; i++){
+        var td = tds[i].getBoundingClientRect();
+        if (e.clientX > td.left - td.width / 2.2 && e.clientX < td.left + td.width / 2.2){
+          dragpol.style.display = 'block';
+          dragpol.style.height = (td.height + 140) + 'px';
+          dragpol.style.left = (td.left - 1) + 'px';
+          dragpol.style.top = (td.top + poss - 20) + 'px';
+          arrmove[1] = i; ind = 1;
+        }
+        if (((i < 6 && tds[i+1].className != 'td4') || i == 6) && e.clientX > td.right - td.width / 2.2 && e.clientX < td.right + td.width / 2.2){
+          dragpol.style.display = 'block';
+          dragpol.style.height = (td.height + 140) + 'px';
+          dragpol.style.left = (td.right - 1) + 'px';
+          dragpol.style.top = (td.top + poss - 20) + 'px';
+          arrmove[1] = i + 1; ind = 1;
+        }
+        if (ind != 1){ dragpol.style.display = 'none'; arrmove[1] = ''; }
+      }
+    } else {
+      dragpol.style.display = 'none';
+      arrmove[1] = '';
+    }
+  }
+});
+document.body.addEventListener('mouseup', function () {
+  var qeryarr = document.getElementById('arrqery').value.split('&');
+  document.getElementById('dragpol').style.display = 'none';
+  document.getElementById('drag').style.display = 'none';
+  if (arrmove[1] != '' && arrmove[1] > arrmove[0]) arrmove[1]--;
+  if (arrmove[1] != '' && arrmove[0] != arrmove[1]){
+    var vvv = qeryarr[arrmove[0] - 1];
+    qeryarr.splice(arrmove[0] - 1, 1);
+    qeryarr.splice(arrmove[1] - 1, 0, vvv);
+    selected = qeryarr.filter(function(x){ return x && LIST[x]; });
+    document.getElementById('arrqery').value = selected.join('&');
+    renderAll();
+    updateUrl();
+  }
+  arrmove = ['',''];
+});
+
+/* ---------- переключение вариантов бенчмарка ---------- */
+function mscore(a, b, c){
+  document.getElementById(a).style.display = 'none';
+  document.getElementById(b).style.display = 'table';
+  document.getElementById(b).getElementsByTagName('input')[c].checked = true;
+}
+
+/* ---------- бенчмарки ---------- */
+var BENCH_SECTIONS = [
+  { id: 'ratingSec',      types: ['rating'] },
+  { id: 'passmark',       types: ['passmark'] },
+  { id: 'geekbench',      types: ['geekbenchmulti','geekbenchsingle'], radio: 'geekbenchrm' },
+  { id: 'cinebench15',    types: ['cinebench','cinebenchsingle'], radio: 'cinebench15rm' },
+  { id: 'cinebench11',    types: ['cinebench11m','cinebench11s'], radio: 'cinebench11rm' },
+  { id: 'x264',           types: ['x264p1','x264p2'], radio: 'x264rm' },
+  { id: 'winrar',         types: ['winrar'] },
+  { id: 'mark3d',         types: ['mark3d'] }
+];
+var BENCH_STYLE = {
+  ratingSec:   { h: '#3b82f6', hh: 40, strip: 2, sTop: '#2563eb', sBottom: '#2563eb', bar: 'height:20px;float:left;background-color:#2563eb;background: radial-gradient(#4a7cff,#2563eb);border-radius:0 3px 3px 0;margin-right:5px;box-shadow:2px 2px 5px #999;', scale: 0.85, font: '400 13px/18px arial', nameBg: '#ffffff', nameBorder: '#e2e8f0', valFont: '400 10px/10px arial' },
+  passmark:    { h: '#000000', hh: 35, strip: 10, sTop: '#000000', sBottom: '#000000', bar: 'height:12px;float:left;background:#ffffff;margin-right:3px;', scale: 0.83, font: '400 10px/14px arial', nameBg: '#000000', nameBorder: '#cccccc', valFont: '400 10px/10px arial' },
+  geekbench:   { h: '#067fc0', hh: 35, strip: 10, sTop: '#067fc0', sBottom: '#067fc0', bar: 'height:12px;float:left;background:#ffffff;margin-right:3px;', scale: 0.83, font: '400 10px/14px arial', nameBg: '#067fc0', nameBorder: '#cccccc', valFont: '400 10px/10px arial' },
+  cinebench15: { h: '#3a3a3a', hh: 35, strip: 10, sTop: '#3a3a3a', sBottom: '#3a3a3a', bar: 'height:12px;float:left;background:#ffffff;margin-right:3px;', scale: 0.83, font: '400 10px/14px arial', nameBg: '#3a3a3a', nameBorder: '#cccccc', valFont: '400 10px/10px arial' },
+  cinebench11: { h: '#032f48', hh: 35, strip: 10, sTop: '#032f48', sBottom: '#032f48', bar: 'height:12px;float:left;background:#ffffff;margin-right:3px;', scale: 0.83, font: '400 10px/14px arial', nameBg: '#032f48', nameBorder: '#cccccc', valFont: '400 10px/10px arial' },
+  x264:        { h: '#339966', hh: 35, strip: 10, sTop: '#339966', sBottom: '#339966', bar: 'height:12px;float:left;background:#ffffff;margin-right:3px;', scale: 0.83, font: '400 10px/14px arial', nameBg: '#339966', nameBorder: '#cccccc', valFont: '400 10px/10px arial' },
+  winrar:      { h: '#414ea4', hh: 35, strip: 10, sTop: '#414ea4', sBottom: '#414ea4', bar: 'height:12px;float:left;background:#ffffff;margin-right:3px;', scale: 0.83, font: '400 10px/14px arial', nameBg: '#414ea4', nameBorder: '#cccccc', valFont: '400 10px/10px arial' },
+  mark3d:      { h: '#687587', hh: 35, strip: 10, sTop: '#687587', sBottom: '#687587', bar: 'height:12px;float:left;background:#9fb2cd;margin-right:3px;', scale: 0.83, font: '400 10px/14px arial', nameBg: '#687587', nameBorder: '#cccccc', valFont: '400 10px/10px arial' }
+};
+var BENCH_TITLE = {
+  ratingSec: '<img style="vertical-align:middle; margin-right: 10px" alt="" src="img/podium.png"/>Общий рейтинг быстродействия',
+  passmark: '<img style="vertical-align:middle; margin-right: 10px" alt="" src="img/passmarkicon.png"/>PassMark',
+  geekbench: '<img style="vertical-align:middle; margin-right: 10px" alt="" src="img/geekbenchicon.png"/>Geekbench 4',
+  cinebench15: '<img style="vertical-align:middle; margin-right: 10px" alt="" src="img/cinebench15icon.png"/>Cinebench R15',
+  cinebench11: '<img style="vertical-align:middle; margin-right: 10px" alt="" src="img/cinebench11icon.png"/>Cinebench R11.5',
+  x264: '<img style="vertical-align:middle; margin-right: 10px" alt="" src="img/x264icon.png"/>X264 HD Benchmark 4.0',
+  winrar: '<img style="vertical-align:middle; margin-right: 10px" alt="" src="img/winraricon.png"/>WinRAR',
+  mark3d: '<img style="vertical-align:middle; margin-right: 10px" alt="" src="img/3dmarkicon.png"/>3DMark 06 CPU'
+};
+var BENCH_SUBS = {
+  geekbench: [['geekbenchm', 'geekbenchs', 'Multi-Core', 'Single-Core']],
+  cinebench15: [['cinebench15m', 'cinebench15s', 'Multi-Core', 'Single-Core']],
+  cinebench11: [['cinebench11m', 'cinebench11s', 'Multi-Core', 'Single-Core']],
+  x264: [['x264m', 'x264s', 'Pass 1', 'Pass 2']]
+};
+
+function renderBenches(){
+  for (var s = 0; s < BENCH_SECTIONS.length; s++){
+    var sec = BENCH_SECTIONS[s];
+    var variants = sec.types;
+    var subs = BENCH_SUBS[sec.id];
+    if (subs) variants = [subs[0][0], subs[0][1]];
+    var hasData = false;
+    var blocks = '';
+    for (var k = 0; k < variants.length; k++){
+      var arr = benchList(variants[k] === 'geekbenchm' ? 'geekbenchmulti' : variants[k] === 'geekbenchs' ? 'geekbenchsingle' : variants[k] === 'cinebench15m' ? 'cinebench' : variants[k] === 'cinebench15s' ? 'cinebenchsingle' : variants[k]);
+      if (arr.any) hasData = true;
+      blocks += benchTable(sec.id, variants[k], arr, k);
+    }
+    var el = document.getElementById(sec.id);
+    el.innerHTML = blocks;
+    el.style.display = hasData ? 'block' : 'none';
+  }
+}
+function benchList(type){
+  var arr = [];
+  for (var i = 0; i < selected.length; i++){
+    var r = benchVal(selected[i], type);
+    arr.push({ id: selected[i], r: r });
+  }
+  var any = false;
+  for (var j = 0; j < arr.length; j++) if (arr[j].r) any = true;
+  arr.sort(function(a, b){
+    if (!a.r && !b.r) return 0;
+    if (!a.r) return 1;
+    if (!b.r) return -1;
+    return b.r.v - a.r.v;
+  });
+  return { arr: arr, any: any };
+}
+function benchTable(secId, tblId, data, varIdx){
+  var st = BENCH_STYLE[secId];
+  var title = BENCH_TITLE[secId];
+  var radio = '';
+  if (BENCH_SUBS[secId]){
+    var subs = BENCH_SUBS[secId][0];
+    radio = '<div style="font:400 10px/10px arial; display: table; text-align: left; position: absolute; top: 1px; right: 5px">' +
+      '<input type="radio" name="' + BENCH_SECTIONS[secIdx(secId)].radio + '"' + (varIdx === 0 ? ' checked' : '') + '> ' + subs[2] + '<br/>' +
+      '<input type="radio" name="' + BENCH_SECTIONS[secIdx(secId)].radio + '"' + (varIdx === 1 ? ' checked' : '') + ' onclick="mscore(\'' + tblId + '\',\'' + subs[1] + '\',\'1\')"> ' + subs[3];
+    if (varIdx === 1)
+      radio = radio.replace('onclick="mscore(\'' + tblId + '\',\'' + subs[1] + '\',\'1\')"',
+                            'onclick="mscore(\'' + tblId + '\',\'' + subs[0] + '\',\'0\')"');
+    radio += '</div>';
+  }
+  var max = 0;
+  for (var i = 0; i < data.arr.length; i++) if (data.arr[i].r && data.arr[i].r.v > max) max = data.arr[i].r.v;
+  var nameCell = secId === 'ratingSec'
+    ? 'width:25%;min-width:100px;text-align:center;height:50px;vertical-align:middle;border-right:1px solid #334155;background-color:#1e293b'
+    : 'width:25%;padding: 4px 2%; min-width:100px;text-align:center;height:35px;vertical-align:middle;background-color: ' + st.nameBg + '; border-right: 1px solid ' + st.nameBorder;
+  var valCell = secId === 'ratingSec'
+    ? 'width:75%;font:400 10px/10px arial;vertical-align:middle;color: #e2e8f0'
+    : 'width:71%;font:400 10px/10px arial;vertical-align:middle;background-color: ' + st.nameBg;
+  var txtColor = secId === 'ratingSec' ? '#e2e8f0' : '#ffffff';
+  var naColor = secId === 'ratingSec' ? '#64748b' : '#cccccc';
+  var rows = '';
+  for (var j = 0; j < data.arr.length; j++){
+    var e = data.arr[j];
+    if (e.r){
+      var pct = max > 0 ? Math.round(e.r.v / max * 100) : 100;
+      var w = String(Math.round(e.r.v / max * 10000 * st.scale) / 100);
+      var val = String(Math.round(e.r.v * 100) / 100);
+      var note = '';
+      if (e.r.approx){
+        var t = BENCH_TITLE[secId].replace(/<[^>]*>/g,'');
+        note = '<span style="color: #e4a100; cursor: default" title="Показатель ' + esc(t) + ' для ' + esc(LIST[e.id][0]) + ' является приблизительным. Он не отражает реального быстродействия, возможно, будет изменен или удален с появлением настоящих данных о процессоре." onclick="alert(\'Показатель ' + esc(t) + ' для ' + esc(LIST[e.id][0]) + ' является приблизительным. Он не отражает реального быстродействия, возможно, будет изменен или удален с появлением настоящих данных о процессоре.\')"> &#63;</span>';
+        val = '~' + val;
+      }
+      rows += '<tr><td style="' + nameCell + '; color: ' + txtColor + '">' + esc(LIST[e.id][0]) + '</td>' +
+              '<td style="' + valCell + '">' +
+              '<div style="' + st.bar + 'width:' + w + '%"></div>' +
+              '<div style="text-align: center; display: table">' + val + note +
+              '<br><span style="font:400 7px/7px arial">(' + pct + ' %)</span></div></td></tr>';
+    } else {
+      rows += '<tr><td style="' + nameCell + '; color: ' + txtColor + '">' + esc(LIST[e.id][0]) + '</td>' +
+              '<td style="' + valCell + '; color: ' + naColor + '"><div style="text-align: center; display: table">нет данных</div></td></tr>';
+    }
+  }
+  var disp = varIdx === 0 ? 'table' : 'none';
+  return '<table id="' + tblId + '" style="width:100%;font:' + st.font + ';border-collapse: collapse; color: #ffffff; display: ' + disp + '">' +
+    '<tr><td colspan="2" style="text-align:center;height:' + st.hh + 'px;vertical-align:middle;font:400 ' + (st.hh >= 40 ? 16 : 14) + 'px arial;background-color:' + st.h + ';color:#fff;position: relative">' + title + radio + '</td></tr>' +
+    '<tr><td colspan="2" style="height:' + st.strip + 'px;background-color:' + st.sTop + '"></td></tr>' +
+    rows +
+    '<tr><td colspan="2" style="height:5px;background-color:' + st.sBottom + '"></td></tr></table>';
+}
+function secIdx(id){
+  for (var i = 0; i < BENCH_SECTIONS.length; i++) if (BENCH_SECTIONS[i].id === id) return i;
+  return 0;
+}
+
+/* ---------- экспорт: Excel ---------- */
+function expName(id){ return esc(LIST[id][0]); }
+function expCell(id, f){
+  var c = LIST[id];
+  if (f === 'inst'){
+    var a = window.CPU_INST[id];
+    return a && a.length ? a.join('; ') : '';
+  }
+  if (f === 'other'){
+    return String(c[8] || '').trim() === 'есть' ? 'Разблокированный множитель' : '';
+  }
+  if (f === 'rating'){
+    var rb = benchVal(id, 'rating');
+    return rb ? (rb.approx ? '~' : '') + String(Math.round(rb.v)) : '';
+  }
+  var fi = parseInt(f.slice(1), 10);
+  return String(c[fi] == null ? '' : c[fi]);
+}
+function dlBlob(blob, fname){
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = fname;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+}
+function xlsBlob(html){
+  return new Blob(['\ufeff<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"/></head><body>' + html + '</body></html>'],
+    { type: 'application/vnd.ms-excel;charset=utf-8' });
+}
+function dlTableXls(){
+  if (!selected.length) return;
+  var h = '<table border="1"><tr><th>Характеристика</th>';
+  for (var i = 0; i < selected.length; i++) h += '<th>' + expName(selected[i]) + '</th>';
+  h += '</tr>';
+  for (var r = 0; r < ROWS.length; r++){
+    h += '<tr><td><b>' + esc(ROWS[r][1]) + '</b></td>';
+    for (var j = 0; j < selected.length; j++) h += '<td>' + esc(expCell(selected[j], ROWS[r][2])) + '</td>';
+    h += '</tr>';
+  }
+  h += '</table>';
+  dlBlob(xlsBlob(h), 'сравнение процессоров.xls');
+}
+function dlRatingXls(){
+  var data = benchList('rating');
+  if (!data.any) return;
+  var max = 0;
+  for (var i = 0; i < data.arr.length; i++) if (data.arr[i].r && data.arr[i].r.v > max) max = data.arr[i].r.v;
+  var h = '<table border="1"><tr><th>Процессор</th><th>Рейтинг быстродействия</th><th>% от лидера</th></tr>';
+  for (var j = 0; j < data.arr.length; j++){
+    var e = data.arr[j];
+    if (!e.r) continue;
+    var val = (e.r.approx ? '~' : '') + String(Math.round(e.r.v * 100) / 100);
+    var pct = max > 0 ? Math.round(e.r.v / max * 100) : 100;
+    h += '<tr><td>' + expName(e.id) + '</td><td>' + val + '</td><td>' + pct + ' %</td></tr>';
+  }
+  h += '</table>';
+  dlBlob(xlsBlob(h), 'общий рейтинг быстродействия.xls');
+}
+
+/* ---------- экспорт: JPEG (canvas) ---------- */
+var __mctx = document.createElement('canvas').getContext('2d');
+var __logoImg = {};
+function preloadLogos(){
+  ['amdlogo.png', 'intellogo.png'].forEach(function(f){
+    var x = new XMLHttpRequest();
+    x.open('GET', 'img/' + f, true);
+    x.responseType = 'blob';
+    x.onload = function(){
+      if (x.status == 200 && x.response){
+        var r = new FileReader();
+        r.onload = function(){
+          var im = new Image();
+          im.onload = function(){ __logoImg[f] = im; };
+          im.src = r.result;
+        };
+        r.readAsDataURL(x.response);
+      }
+    };
+    x.send();
+  });
+}
+var CPUCOLW = 100;
+function tw(s, font){ __mctx.font = font; return __mctx.measureText(s).width; }
+function wrapLines(s, maxW, font){
+  var lines = [], cur = '';
+  var words = String(s).split(' ');
+  for (var i = 0; i < words.length; i++){
+    var w = words[i];
+    if (tw(w, font) > maxW){
+      if (cur){ lines.push(cur); cur = ''; }
+      var chunk = '';
+      for (var k = 0; k < w.length; k++){
+        var more = k < w.length - 1;
+        if (tw(chunk + w[k], font) + (more ? tw('-', font) : 0) > maxW){
+          lines.push(chunk + (more ? '-' : ''));
+          chunk = w[k];
+        }
+        else chunk += w[k];
+      }
+      cur = chunk;
+    }
+    else if (!cur || tw(cur + ' ' + w, font) <= maxW){ cur = cur ? cur + ' ' + w : w; }
+    else { lines.push(cur); cur = w; }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+function dlJpeg(cv, fname){
+  var a = document.createElement('a');
+  a.download = fname;
+  a.href = cv.toDataURL('image/jpeg', 0.92);
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+function drawTableCanvas(){
+  var R = 2;
+  var labFont = '400 13px arial', cellFont = '400 12px arial', instFont = '400 10px arial', nameFont = '400 12px arial';
+  var lh = 14;
+  var labW = 20;
+  for (var ri0 = 0; ri0 < ROWS.length; ri0++){
+    labW = Math.max(labW, Math.ceil(tw(ROWS[ri0][1] + (sortState.f === ROWS[ri0][0] ? (sortState.dir > 0 ? ' \u25B2' : ' \u25BC') : ''), labFont)) + 20);
+  }
+  var wCpu = [];
+  for (var c0 = 0; c0 < selected.length; c0++) wCpu.push(CPUCOLW);
+  var placeholders = Math.max(0, 6 - selected.length);
+  var visRows = [];
+  var cb = document.getElementById('tablesettings').getElementsByTagName('input');
+  for (var i0 = 0; i0 < ROWS.length; i0++){
+    var chk = null;
+    for (var q0 = 0; q0 < cb.length; q0++) if (cb[q0].id === ROWS[i0][0]) chk = cb[q0];
+    if (!chk || chk.checked) visRows.push(ROWS[i0]);
+  }
+  var totalVisible = 1 + visRows.length;
+  var hdrH = 150;
+  var rowHs = [];
+  for (var r0 = 0; r0 < visRows.length; r0++){
+    var isI0 = visRows[r0][2] === 'inst' || visRows[r0][2] === 'other';
+    var h = 1;
+    for (var c1 = 0; c1 < selected.length; c1++){
+      var txt = jpgCell(selected[c1], visRows[r0][2]);
+      var lines = jpgCellLines(txt, wCpu[c1] - 10, isI0 ? instFont : cellFont);
+      h = Math.max(h, lines.length * lh + 15);
+    }
+    rowHs.push(h);
+  }
+  var W = labW, Hh = hdrH;
+  for (var c2 = 0; c2 < wCpu.length; c2++) W += wCpu[c2];
+  W += 90 * placeholders;
+  for (var r1 = 0; r1 < rowHs.length; r1++) Hh += rowHs[r1];
+  var cv = document.createElement('canvas');
+  cv.width = Math.max(1, Math.round(W * R));
+  cv.height = Math.max(1, Math.round(Hh * R));
+  var g = cv.getContext('2d');
+  g.scale(R, R);
+  g.textBaseline = 'top';
+  var y = 0;
+  var zcHdr = (totalVisible - 1) % 2 === 0 ? '#1e293b' : '#172554';
+  g.fillStyle = shade(zcHdr, -0.2);
+  g.fillRect(0, 0, labW, hdrH);
+  g.fillStyle = '#334155';
+  g.fillRect(labW - 1, 0, 1, hdrH);
+  var xc = labW;
+  for (var c3 = 0; c3 < selected.length; c3++){
+    g.fillStyle = '#2563eb';
+    g.fillRect(xc, 0, wCpu[c3], hdrH);
+    var logo = __logoImg[(vendorOf(selected[c3]) === 'AMD' ? 'amdlogo.png' : 'intellogo.png')];
+    if (logo && logo.naturalWidth){
+      var lw = 23 * logo.naturalWidth / logo.naturalHeight;
+      try { g.drawImage(logo, xc + (wCpu[c3] - lw) / 2, 3, lw, 23); } catch(e){}
+    }
+    var nl = wrapLines(String(LIST[selected[c3]][0]), wCpu[c3] - 6, nameFont);
+    g.fillStyle = '#ffffff';
+    g.font = nameFont;
+    for (var n0 = 0; n0 < nl.length; n0++){
+      var ntw = tw(nl[n0], nameFont);
+      g.fillText(nl[n0], xc + (wCpu[c3] - ntw) / 2, 26 + n0 * 12);
+    }
+    g.fillStyle = '#ffffff';
+    g.fillRect(xc, hdrH - 5, wCpu[c3], 5);
+    g.fillStyle = '#ffffff';
+    g.font = '400 14px arial';
+    g.fillText('\u00D7', xc + wCpu[c3] - 17, 1);
+    g.fillStyle = '#334155';
+    g.fillRect(xc + wCpu[c3] - 1, 0, 1, hdrH);
+    xc += wCpu[c3];
+  }
+  for (var p0 = 0; p0 < placeholders; p0++){
+    g.fillStyle = '#1e293b';
+    g.fillRect(xc, 0, 90, hdrH);
+    g.fillStyle = '#ffffff';
+    g.font = labFont;
+    var ptxt = 'CPU' + (selected.length + p0 + 1);
+    g.fillText(ptxt, xc + (90 - tw(ptxt, labFont)) / 2, hdrH / 2 - 6.5);
+    g.fillStyle = '#334155';
+    g.fillRect(xc + 89, 0, 1, hdrH);
+    xc += 90;
+  }
+  y += hdrH;
+  for (var p1 = 0; p1 < placeholders; p1++){
+    g.fillStyle = '#0f172a';
+    g.fillRect(labW + 110 * selected.length + p1 * 90, y, 90, Hh - hdrH);
+  }
+  for (var r2 = 0; r2 < visRows.length; r2++){
+    var zc = ((totalVisible - 2 - r2) % 2 === 0) ? '#1e293b' : '#172554';
+    var isInst = visRows[r2][2] === 'inst' || visRows[r2][2] === 'other';
+    var isLeft = isInst || visRows[r2][2] === 'f17';
+    var hh = rowHs[r2];
+    g.fillStyle = shade(zc, -0.2);
+    g.fillRect(0, y, labW, hh);
+    g.fillStyle = '#ffffff';
+    g.font = labFont;
+    var lbl = visRows[r2][1] + (sortState.f === visRows[r2][0] ? (sortState.dir > 0 ? ' \u25B2' : ' \u25BC') : '');
+    g.fillText(lbl, 10, y + (hh - 15) / 2);
+    g.fillStyle = '#334155';
+    g.fillRect(0, y, labW, 1);
+    g.fillRect(labW - 1, y, 1, hh);
+    var xv = labW;
+    for (var c4 = 0; c4 < selected.length; c4++){
+      g.fillStyle = zc;
+      g.fillRect(xv, y, wCpu[c4], hh);
+      var txt2 = jpgCell(selected[c4], visRows[r2][2]);
+      var lines2 = jpgCellLines(txt2, wCpu[c4] - 10, isInst ? instFont : cellFont);
+      if (!lines2.length) lines2 = [''];
+      g.fillStyle = '#cbd5e1';
+      g.font = isInst ? instFont : cellFont;
+      var top2 = isInst ? y + 7 : y + 7 + Math.max(0, (hh - 15 - lines2.length * lh) / 2);
+      for (var k2 = 0; k2 < lines2.length; k2++){
+        var t2 = tw(lines2[k2], isInst ? instFont : cellFont);
+        g.fillText(lines2[k2], xv + (isLeft ? 5 : (wCpu[c4] - t2) / 2), top2 + k2 * lh);
+      }
+      g.fillStyle = '#334155';
+      g.fillRect(xv, y, wCpu[c4], 1);
+      g.fillRect(xv + wCpu[c4] - 2, y, 2, hh);
+      xv += wCpu[c4];
+    }
+    y += hh;
+  }
+  g.strokeStyle = '#2563eb';
+  g.lineWidth = 2;
+  g.strokeRect(1, 1, W - 2, Hh - 2);
+  return cv;
+}
+function jpgCell(id, f){
+  if (f === 'inst'){
+    var a = window.CPU_INST[id];
+    return a && a.length ? a.map(function(x){ return '\u2022 ' + x; }) : [];
+  }
+  if (f === 'other'){
+    return String(LIST[id][8] || '').trim() === 'есть' ? ['\u2022 Разблок. множитель'] : [];
+  }
+  var c = LIST[id];
+  if (f === 'rating'){
+    var rb = benchVal(id, 'rating');
+    return rb ? [(rb.approx ? '~' : '') + String(Math.round(rb.v))] : [''];
+  }
+  var fi = parseInt(f.slice(1), 10);
+  return [String(c[fi] == null ? '' : c[fi])];
+}
+function jpgCellLines(txt, maxW, font){
+  var out = [];
+  for (var i = 0; i < txt.length; i++){
+    var parts = String(txt[i]).split('\n');
+    for (var p = 0; p < parts.length; p++){
+      var ls = wrapLines(parts[p], maxW, font);
+      for (var j = 0; j < ls.length; j++) out.push(ls[j]);
+    }
+  }
+  return out;
+}
+function dlTableJpeg(){
+  if (!selected.length) return;
+  try { dlJpeg(drawTableCanvas(), 'сравнение процессоров.jpg'); }
+  catch(e){ alert('Не удалось создать JPEG'); }
+}
+function drawRatingCanvas(){
+  var data = benchList('rating');
+  var pad = 12, rowH = 50, barH = 20, barW = 260, hh = 40, strip = 2, sBottom = 5;
+  var fontN = '400 13px arial', fontV = '400 10px arial', fontP = '400 7px arial', fontT = '400 16px arial';
+  var nameW = 100, valW = 0, pctW = 0;
+  var rows = [];
+  var max = 0;
+  for (var i = 0; i < data.arr.length; i++) if (data.arr[i].r && data.arr[i].r.v > max) max = data.arr[i].r.v;
+  for (var i2 = 0; i2 < data.arr.length; i2++){
+    var e = data.arr[i2];
+    var name = LIST[e.id][0];
+    nameW = Math.max(nameW, Math.ceil(tw(name, fontN)));
+    var row = { id: e.id, name: name, r: e.r };
+    if (e.r){
+      var pct = max > 0 ? Math.round(e.r.v / max * 100) : 100;
+      var val = (e.r.approx ? '~' : '') + String(Math.round(e.r.v * 100) / 100);
+      row.val = val;
+      row.pct = '(' + pct + ' %)';
+      valW = Math.max(valW, Math.ceil(tw(val, fontV)));
+      pctW = Math.max(pctW, Math.ceil(tw(row.pct, fontP)));
+    }
+    rows.push(row);
+  }
+  nameW = Math.ceil(nameW * 1.15);
+  var W = pad + nameW + 12 + barW + 12 + Math.max(valW, pctW) + 10 + 80 + pad;
+  var H = hh + strip + rows.length * rowH + sBottom;
+  var R = 2;
+  var cv = document.createElement('canvas');
+  cv.width = Math.max(1, W * R);
+  cv.height = Math.max(1, H * R);
+  var g = cv.getContext('2d');
+  g.scale(R, R);
+  g.fillStyle = '#0f172a';
+  g.fillRect(0, 0, W, H);
+  g.textBaseline = 'top';
+  g.fillStyle = '#3b82f6';
+  g.fillRect(0, 0, W, hh);
+  g.fillStyle = '#ffffff';
+  g.font = fontT;
+  var tW = tw('Общий рейтинг быстродействия', fontT);
+  g.fillText('Общий рейтинг быстродействия', (W - tW) / 2, (hh - 16) / 2);
+  g.fillStyle = '#2563eb';
+  g.fillRect(0, hh, W, strip);
+  var y = hh + strip;
+  var bx = pad + nameW + 12;
+  for (var j = 0; j < rows.length; j++){
+    var row2 = rows[j];
+    g.fillStyle = '#1e293b';
+    g.fillRect(0, y, nameW, rowH);
+    g.fillStyle = '#334155';
+    g.fillRect(nameW - 1, y, 1, rowH);
+    g.fillStyle = '#e2e8f0';
+    g.font = fontN;
+    var nW = tw(row2.name, fontN);
+    g.fillText(row2.name, (nameW - nW) / 2, y + (rowH - 13) / 2);
+    if (row2.r){
+      var bw = Math.max(0, Math.round(barW * (max > 0 ? row2.r.v / max * 0.85 : 0.85)));
+      var by = y + (rowH - barH) / 2;
+      var grad = g.createLinearGradient(0, by, 0, by + barH);
+      grad.addColorStop(0, '#4a7cff');
+      grad.addColorStop(1, '#2563eb');
+      g.fillStyle = grad;
+      g.fillRect(bx, by, bw, barH);
+      g.fillStyle = '#e2e8f0';
+      g.font = fontV;
+      g.fillText(row2.val, bx + barW + 12, y + (rowH - 10 - 7 - 2) / 2);
+      g.font = fontP;
+      g.fillText(row2.pct, bx + barW + 12, y + (rowH - 10 - 7 - 2) / 2 + 12);
+    } else {
+      g.fillStyle = '#64748b';
+      g.font = fontV;
+      var ndW = tw('нет данных', fontV);
+      g.fillText('нет данных', bx + (barW - ndW) / 2, y + (rowH - 10) / 2);
+    }
+    y += rowH;
+  }
+  g.fillStyle = '#2563eb';
+  g.fillRect(0, y, W, sBottom);
+  return cv;
+}function dlRatingJpeg(){
+  if (!selected.length) return;
+  var data = benchList('rating');
+  if (!data.any){ alert('Нет данных рейтинга для выбранных процессоров'); return; }
+  try { dlJpeg(drawRatingCanvas(), 'общий рейтинг быстродействия.jpg'); }
+  catch(e){ alert('Не удалось создать JPEG'); }
+}
+
+/* ---------- параметры URL ---------- */
+function parseUrl(){
+  var q = (location.search || '').replace(/^\?/, '');
+  var conf = null, conf2 = null;
+  var parts = q.split('&');
+  for (var i = 0; i < parts.length; i++){
+    var p = parts[i];
+    if (!p) continue;
+    if (p.indexOf('conf2=') === 0){ conf2 = decodeURIComponent(p.slice(6)); continue; }
+    if (p.indexOf('conf=') === 0){ conf = parseInt(p.slice(5).replace(/on22$/,''), 10); continue; }
+    if (p.indexOf('conf=') > 0){ conf = parseInt(p.slice(p.indexOf('conf=') + 5).replace(/on22$/,''), 10); continue; }
+    if (p.indexOf('conf2=') > 0){
+      var nm = p.slice(0, p.indexOf('conf2='));
+      if (nm) selected.push(nm);
+      conf2 = decodeURIComponent(p.slice(p.indexOf('conf2=') + 6));
+      continue;
+    }
+    selected.push(p);
+  }
+  selected = selected.filter(function(x){ return LIST[x]; });
+  if (conf !== null && isFinite(conf)){
+    var cb = document.getElementById('tablesettings').getElementsByTagName('input');
+    for (var b = 0; b < cb.length; b++){
+      cb[b].checked = !!(conf & (1 << (cb.length - 1 - b)));
+    }
+  }
+  if (conf2 !== null){
+    var f = conf2.split('`');
+    var ids = ['amdcheckc','numofcores','arch','maxtdp','igpuex','sock','polecpusearch'];
+    for (var j = 0; j < ids.length && j < f.length; j++){
+      var el = document.getElementById(ids[j]);
+      if (el){ el.value = f[j]; }
+    }
+  }
+}
+
+/* ---------- инициализация ---------- */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+preloadLogos();
+fillGroups();
+parseUrl();
+document.getElementById('arrqery').value = selected.join('&');
+renderAll();
+renewcpus();
+document.onclick = function(e){
+  var t = e.target;
+  while (t){
+    if (t.id === 'divtoclose1') return;
+    t = t.parentNode;
+  }
+  document.getElementById('cpuspisok').style.display = 'none';
+};
+</script>
+<a class="hub-back" href="/" title="Вернуться к мониторингу">← Монитор</a>
+</body>
+</html>
